@@ -5,15 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Nexus Store</title>
     <style>
-        body { background: #111; color: white; font-family: sans-serif; text-align: center; margin: 0; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; padding: 20px; }
-        .card { background: #222; border-radius: 12px; overflow: hidden; padding-bottom: 10px; border: 1px solid #333; }
-        img { width: 100%; height: 230px; object-fit: cover; }
-        h3 { font-size: 14px; margin: 10px 0; }
+        body { background: #111; color: white; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; }
+        header { padding: 25px; background: #000; border-bottom: 3px solid #e50914; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        h1 { margin: 0; letter-spacing: 2px; font-size: 24px; color: #e50914; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; padding: 30px; }
+        .card { background: #222; border-radius: 8px; overflow: hidden; transition: transform 0.3s; border: 1px solid #333; }
+        .card:hover { transform: scale(1.05); border-color: #e50914; }
+        img { width: 100%; height: 240px; object-fit: cover; background: #333; }
+        h3 { font-size: 14px; margin: 10px; font-weight: 400; }
     </style>
 </head>
 <body>
-    <header style="padding: 20px; background: #000;">
+    <header>
         <h1>THE NEXUS STORE</h1>
     </header>
     
@@ -24,14 +27,15 @@
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
       import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-      // PEGA AQUÍ TUS DATOS DE LA IMAGEN 59952.png
+      // Tus credenciales de Nexus Store
       const firebaseConfig = {
-        apiKey: "AIzaSyDTGO0JUeAbhLZr... (el tuyo completo)",
+        apiKey: "AIzaSyDTGO0JUeAbWLZrxWRwLh2GjKxkXlS0OnQ",
         authDomain: "nexus-store-88736.firebaseapp.com",
         projectId: "nexus-store-88736",
         storageBucket: "nexus-store-88736.firebasestorage.app",
-        messagingSenderId: "881182338623",
-        appId: "1:881182338623:web:6343864b..."
+        messagingSenderId: "801102338623",
+        appId: "1:801102338623:web:6343064b2a5108743fb68a",
+        measurementId: "G-N0DFZSKW9Z"
       };
 
       const app = initializeApp(firebaseConfig);
@@ -40,13 +44,13 @@
       async function obtenerCatalogo() {
         const querySnapshot = await getDocs(collection(db, "peliculas"));
         const contenedor = document.getElementById("contenedor");
-        contenedor.innerHTML = ""; // Limpiar el "cargando"
+        contenedor.innerHTML = ""; 
         
         querySnapshot.forEach((doc) => {
           const peli = doc.data();
           contenedor.innerHTML += `
             <div class="card">
-              <img src="${peli.imagen || 'https://via.placeholder.com/200x300'}" alt="${peli.titulo}">
+              <img src="${peli.imagen || 'https://via.placeholder.com/200x300?text=Sin+Imagen'}" alt="${peli.titulo}">
               <h3>${peli.titulo}</h3>
             </div>`;
         });
