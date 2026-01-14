@@ -1,23 +1,57 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Mi Catálogo Pro</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nexus Store</title>
     <style>
-        body { background: #111; color: white; font-family: sans-serif; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; padding: 20px; }
-        .card { background: #222; border-radius: 8px; overflow: hidden; text-align: center; }
-        img { width: 100%; height: 200px; object-fit: cover; }
-        h3 { font-size: 14px; padding: 5px; }
+        body { background: #111; color: white; font-family: sans-serif; text-align: center; margin: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; padding: 20px; }
+        .card { background: #222; border-radius: 12px; overflow: hidden; padding-bottom: 10px; border: 1px solid #333; }
+        img { width: 100%; height: 230px; object-fit: cover; }
+        h3 { font-size: 14px; margin: 10px 0; }
     </style>
 </head>
 <body>
-    <h1>Catálogo 2026</h1>
-    <div class="grid">
-        <div class="card">
-            <img src="https://via.placeholder.com/150" alt="Peli">
-            <h3>Película 1</h3>
+    <header style="padding: 20px; background: #000;">
+        <h1>THE NEXUS STORE</h1>
+    </header>
+    
+    <div class="grid" id="contenedor">
         </div>
-    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+      // PEGA AQUÍ TUS DATOS DE LA IMAGEN 59952.png
+      const firebaseConfig = {
+        apiKey: "AIzaSyDTGO0JUeAbhLZr... (el tuyo completo)",
+        authDomain: "nexus-store-88736.firebaseapp.com",
+        projectId: "nexus-store-88736",
+        storageBucket: "nexus-store-88736.firebasestorage.app",
+        messagingSenderId: "881182338623",
+        appId: "1:881182338623:web:6343864b..."
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      async function obtenerCatalogo() {
+        const querySnapshot = await getDocs(collection(db, "peliculas"));
+        const contenedor = document.getElementById("contenedor");
+        contenedor.innerHTML = ""; // Limpiar el "cargando"
+        
+        querySnapshot.forEach((doc) => {
+          const peli = doc.data();
+          contenedor.innerHTML += `
+            <div class="card">
+              <img src="${peli.imagen || 'https://via.placeholder.com/200x300'}" alt="${peli.titulo}">
+              <h3>${peli.titulo}</h3>
+            </div>`;
+        });
+      }
+      obtenerCatalogo();
+    </script>
 </body>
 </html>
-
